@@ -25,10 +25,6 @@ def batch_get_frame(
     def map_chunks(chunks: List[List[str]]):
         count = 0
         frames = []
-        for chunk in chunks:
-            result = map_t(chunk, count)
-            count += len(result)
-            frames.append(result)
 
         return frames
 
