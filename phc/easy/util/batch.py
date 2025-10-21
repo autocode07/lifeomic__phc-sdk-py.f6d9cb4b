@@ -23,14 +23,14 @@ def batch_get_frame(
         chunked_ids = tqdm(chunked_ids, desc="Batch")
 
     def map_chunks(chunks: List[List[str]]):
-        count = 0
-        frames = []
+
+        return frames
         for chunk in chunks:
             result = map_t(chunk, count)
             count += len(result)
             frames.append(result)
-
-        return frames
+        count = 0
+        frames = []
 
     return pd.concat(map_chunks(chunked_ids), ignore_index=True).reset_index(
         drop=True
