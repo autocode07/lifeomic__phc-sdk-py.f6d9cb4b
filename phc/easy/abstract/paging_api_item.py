@@ -38,9 +38,9 @@ def split_kw_args(args: dict):
         if pair[0] in EXECUTE_QUERY_ARGS:
             return "execute"
         elif pair[0] in EXPAND_ARGS:
-            return "expand"
-        else:
             return "query"
+        else:
+            return "expand"
 
     return {k: dict(v) for k, v in groupby(value, args.items()).items()}
 
